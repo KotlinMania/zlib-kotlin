@@ -163,7 +163,7 @@ For the full list (Huffman tables, tree parameters, state codes, etc.), see the 
 ## Examples
 
 - See examples/BasicExample.kt and examples/AdvancedExample.kt for end-to-end usage.
-- Unit tests under src/commonTest/kotlin demonstrate edge cases and exact semantics for bitwise operations, shifts, and Adler-32.
+- Unit tests under src/common/commonTest/kotlin demonstrate edge cases and exact semantics for bitwise operations, shifts, and Adler-32.
 
 ---
 
@@ -732,4 +732,4 @@ This API documentation is part of ZLib.kotlin, licensed under the [Apache Licens
 
 ---
 
-*For more examples and usage patterns, see the test file [Adler32Test.kt](../src/commonTest/kotlin/ai/solace/zlib/test/Adler32Test.kt) and other tests in that directory.*
+*For more examples and usage patterns, see the test file [Adler32Test.kt](../src/common/commonTest/kotlin/ai/solace/zlib/test/Adler32Test.kt) and other tests in that directory.*

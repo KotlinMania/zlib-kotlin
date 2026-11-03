@@ -1,6 +1,6 @@
 # Architecture (Current, 2025-09-07)
 
-This section reflects the present codebase under src/commonMain and the CLI. It supersedes earlier design notes that referenced ZStream/ZInputStream.
+This section reflects the present codebase under src/common/commonMain and the CLI. It supersedes earlier design notes that referenced ZStream/ZInputStream.
 
 ## High-level modules
 - io.github.kotlinmania.zlib.deflate.DeflateStream (object)
@@ -54,32 +54,32 @@ The primary goal of the refactoring was to improve code organization, reduce fil
 ## Key Components
 
 ### 1. Constants
-- **`src/commonMain/kotlin/ai/solace/zlib/common/Constants.kt`**: Houses all global constants for the zlib operations (e.g., status codes, compression levels, algorithm-specific fixed values).
+- **`src/common/commonMain/kotlin/ai/solace/zlib/common/Constants.kt`**: Houses all global constants for the zlib operations (e.g., status codes, compression levels, algorithm-specific fixed values).
 
 ### 2. Core Logic Files (Illustrative - actual cleanup was partial)
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/Deflate.kt`**: Contains the main logic for ZLib deflation (compression).
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/Deflate.kt`**: Contains the main logic for ZLib deflation (compression).
   - *Intended Refactoring*: Many helper functions were moved to `DeflateUtils.kt`. Original methods in `Deflate.kt` were intended to be cleaned up to delegate to these utilities, but this was deferred due to tooling issues.
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/Inflate.kt`**: Contains the main logic for ZLib inflation (decompression).
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/InfBlocks.kt`**: Manages inflation blocks.
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/Inflate.kt`**: Contains the main logic for ZLib inflation (decompression).
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/InfBlocks.kt`**: Manages inflation blocks.
   - *Intended Refactoring*: The `inflate_flush` utility was moved to `InfBlocksUtils.kt`. Original method in `InfBlocks.kt` was intended to be cleaned up, but this was deferred.
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/Tree.kt`**: Logic for Huffman tree construction.
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/Tree.kt`**: Logic for Huffman tree construction.
   - *Refactoring*: Utility functions moved to `TreeUtils.kt`. `Tree.kt` now contains wrappers or calls these directly.
 
 ### 3. Utility Modules
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/DeflateUtils.kt`**: Contains helper functions extracted from `Deflate.kt`. These functions perform specific sub-tasks of the deflation process (e.g., byte/bit manipulation, block handling).
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/InfBlocksUtils.kt`**: Contains helper functions extracted from `InfBlocks.kt` (currently `inflate_flush`).
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/TreeUtils.kt`**: Contains helper functions for Huffman tree operations, extracted from `Tree.kt`.
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/DeflateUtils.kt`**: Contains helper functions extracted from `Deflate.kt`. These functions perform specific sub-tasks of the deflation process (e.g., byte/bit manipulation, block handling).
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/InfBlocksUtils.kt`**: Contains helper functions extracted from `InfBlocks.kt` (currently `inflate_flush`).
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/TreeUtils.kt`**: Contains helper functions for Huffman tree operations, extracted from `Tree.kt`.
 
 ### 4. Configuration
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/Config.kt`**: Defines the `Config` class used to store deflation parameters for different compression levels.
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/Config.kt`**: Defines the `Config` class used to store deflation parameters for different compression levels.
 
 ### 5. Other Key Classes
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/ZStream.kt`**: Manages the overall stream state for both compression and decompression.
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/Adler32.kt`**: Implements the Adler-32 checksum algorithm.
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/StaticTree.kt`**: Defines the static Huffman trees used in compression.
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/InfCodes.kt`**: Handles Huffman codes during inflation.
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/ZInputStream.kt`**: Provides an `InputStream` interface for ZLib operations.
-- **`src/commonMain/kotlin/ai/solace/zlib/deflate/ZStreamException.kt`**: Custom exception class.
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/ZStream.kt`**: Manages the overall stream state for both compression and decompression.
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/Adler32.kt`**: Implements the Adler-32 checksum algorithm.
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/StaticTree.kt`**: Defines the static Huffman trees used in compression.
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/InfCodes.kt`**: Handles Huffman codes during inflation.
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/ZInputStream.kt`**: Provides an `InputStream` interface for ZLib operations.
+- **`src/common/commonMain/kotlin/ai/solace/zlib/deflate/ZStreamException.kt`**: Custom exception class.
 
 
 ## Interactions (High-Level)
