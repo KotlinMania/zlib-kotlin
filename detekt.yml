@@ -12,6 +12,7 @@ processors:
 potential-bugs:
   active: true
   EqualsWithHashCodeExist: { active: false }
+  DoubleMutabilityForCollection: { active: false } # Rust &mut [T] slices require var + MutableList reassignment
   ExplicitGarbageCollectionCall: { active: true }
   LateinitUsage: { active: true }
   NullCheckOnMutableProperty: { active: true }
